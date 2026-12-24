@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Classic Mallu Games — ക്ലാസിക് മല്ലു ഗെയിംസ്</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Malayalam:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            ml: ['"Noto Sans Malayalam"', 'sans-serif'],
+          },
+          colors: {
+            amoled: '#050505',
+            surface: '#0D0D0D',
+            card: '#161616',
+            cardHover: '#1F1F1F',
+            borderSubtle: '#262626',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F8F7F4;
+      --bg-surface: #EFECE6;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F5F3EF;
+      --border-subtle: #E2DED5;
+      --text-primary: #111111;
+      --text-secondary: #57534E;
+      --grid-dot: rgba(0, 0, 0, 0.06);
+      --header-bg: rgba(248, 247, 244, 0.85);
+      --chit-grad: linear-gradient(135deg, #FFFFFF 0%, #F4F1EA 49.5%, #E7E2D8 50%, #FAF9F6 100%);
+      --chit-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 20px 35px -15px rgba(0,0,0,0.18);
+    }
+    html.dark {
+      --bg-canvas: #050505;
+      --bg-surface: #0D0D0D;
+      --bg-card: #161616;
+      --bg-card-hover: #1F1F1F;
+      --border-subtle: #262626;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --grid-dot: rgba(255, 255, 255, 0.06);
+      --header-bg: rgba(5, 5, 5, 0.82);
+      --chit-grad: linear-gradient(135deg, #1E1E1E 0%, #141414 49.5%, #0B0B0B 50%, #181818 100%);
+      --chit-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 40px -15px rgba(0,0,0,0.8);
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    /* Theme-adaptive semantic surfaces */
+    .bg-amoled { background-color: var(--bg-canvas) !important; }
+    .bg-surface { background-color: var(--bg-surface) !important; }
+    .bg-card { background-color: var(--bg-card) !important; }
+    .border-borderSubtle { border-color: var(--border-subtle) !important; }
+    header.bg-amoled\/80 { background-color: var(--header-bg) !important; }
+    /* Subtle noise / grid backdrop */
+    .bg-grid {
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* 3D Chit Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Paper chit texture */
+    .paper-fold {
+      background: var(--chit-grad);
+      box-shadow: var(--chit-shadow);
+    }
+    /* Light mode readability adjustments for hardcoded Tailwind zinc utilities */
+    html:not(.dark) .text-zinc-200,
+    html:not(.dark) .text-zinc-300 { color: #27272A !important; }
+    html:not(.dark) .text-zinc-400 { color: #52525B !important; }
+    html:not(.dark) .text-zinc-500 { color: #71717A !important; }
+    html:not(.dark) .bg-zinc-900,
+    html:not(.dark) .bg-zinc-900\/90,
+    html:not(.dark) .bg-zinc-800 { background-color: #E7E5E4 !important; color: #18181B !important; }
+    html:not(.dark) .border-zinc-700,
+    html:not(.dark) .border-zinc-600 { border-color: #D6D3D1 !important; }
+    html:not(.dark) .text-white { color: #111111; }
+    html:not(.dark) .bg-white.text-black { background-color: #111111 !important; color: #FFFFFF !important; }
+    html:not(.dark) .bg-white.text-black:hover { background-color: #27272A !important; }
+    /* Smooth view transitions */
+    .fade-in {
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .page-exit {
+      animation: pageExit 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes pageExit {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-8px) scale(0.99); }
+    }
+    /* Floating hero animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
+      50% { transform: translateY(-12px) rotate(calc(var(--tw-rotate, 0deg) + 3deg)); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(var(--tw-rotate, 0deg)); }
+      50% { transform: translateY(10px) rotate(calc(var(--tw-rotate, 0deg) - 4deg)); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.08); }
+    }
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-alt { animation: floatAlt 7.5s ease-in-out infinite; }
+    .animate-glow { animation: glowPulse 5s ease-in-out infinite; }
+    /* Active nav pill */
+    .nav-pill-active {
+      background-color: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-primary) !important;
+      box-shadow: 0 2px 10px -4px rgba(0,0,0,0.4);
+    }
+    @keyframes pulseBorder {
+      0%, 100% { border-color: rgba(255,255,255,0.2); }
+      50% { border-color: rgba(255,255,255,0.65); }
+    }
+    .animate-pulse-border {
+      animation: pulseBorder 2s infinite;
+    }
+    /* Bingo active turn glow */
+    @keyframes bingoTurnGlow {
+      0%, 100% {
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 0 22px -6px rgba(56, 189, 248, 0.45);
+      }
+      50% {
+        border-color: rgba(56, 189, 248, 1);
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4), 0 0 34px -4px rgba(56, 189, 248, 0.7);
+      }
+    }
+    .bingo-pad-active {
+      animation: bingoTurnGlow 1.8s ease-in-out infinite;
+    }
+    .bingo-pad-waiting {
+      opacity: 0.72;
+      filter: saturate(0.7);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-amoled bg-grid min-h-screen flex flex-col">
+
+  <!-- Toast / Non-blocking Notification Banner -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- PC / Desktop Notice Modal (shown once on wider screens) -->
+  <div id="desktop-notice-modal" class="hidden fixed inset-0 z-[90] flex items-center justify-center bg-black/80 backdrop-blur-md p-6">
+    <div class="w-full max-w-sm bg-card border border-borderSubtle rounded-3xl p-6 text-center space-y-4 shadow-2xl fade-in">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl">
+        📱
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-extrabold tracking-tight">Best on a Smartphone</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          This website works best on a smartphone. For the full folded-chit and thumb-friendly experience, open it on your phone!
+        </p>
+      </div>
+      <button id="btn-desktop-continue" class="w-full py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98]">
+        Continue Anyway
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-amoled/80 border-b border-borderSubtle">
+    <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+      <button id="btn-logo-home" class="flex items-center gap-2.5 text-left active:scale-95 transition">
+        <!-- Custom Classic Mallu Games SVG Logo -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-600 p-[1.5px] shadow-md flex-shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-zinc-950 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stylized folded paper chit + notebook grid + crown spark -->
+              <path d="M7 10L16 5L25 10V22L16 27L7 22V10Z" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M7 10L16 15L25 10" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M16 15V27" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="16" cy="10" r="2" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold leading-none tracking-tight">Classic Mallu Games</h1>
+          <p class="text-[10px] text-zinc-400 font-ml leading-tight mt-0.5">ക്ലാസിക് മല്ലു ഗെയിംസ്</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Multi-page Navigation Pills -->
+        <nav id="top-nav-pills" class="hidden sm:flex items-center gap-1 p-1 rounded-full bg-surface border border-borderSubtle">
+          <button data-nav="view-home" class="nav-pill px-3 py-1 rounded-full text-[11px] font-semibold text-zinc-400 border border-transparent hover:text-white transition">Home</button>
+          <button data-nav="view-hub" class="nav-pill px-3 py-1 rounded-full text-[11px] font-semibold text-zinc-400 border border-transparent hover:text-white transition">Games</button>
+          <button data-nav="view-rules" class="nav-pill px-3 py-1 rounded-full text-[11px] font-semibold text-zinc-400 border border-transparent hover:text-white transition">Rules</button>
+        </nav>
+
+        <button id="btn-home-pill" class="hidden sm:hidden px-2.5 py-1.5 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 text-[11px] font-semibold transition active:scale-95">
+          Menu
+        </button>
+        <button id="btn-theme-toggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme"
+          class="w-8 h-8 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 flex items-center justify-center transition active:scale-95">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 text-zinc-700 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div id="header-room-controls" class="hidden items-center gap-2">
+          <button id="btn-open-leaderboard" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-borderSubtle hover:border-zinc-500 text-xs font-medium transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+            <span>Scores</span>
+          </button>
+          <div id="header-room-code" class="font-mono text-xs font-bold px-2.5 py-1.5 rounded-full bg-zinc-900 border border-borderSubtle text-zinc-200 tracking-wider">----</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="flex-1 w-full max-w-lg md:max-w-xl mx-auto px-4 py-6 flex flex-col">
+
+    <!-- LOADING VIEW -->
+    <section id="view-loading" class="flex-1 flex flex-col items-center justify-center gap-3 py-20">
+      <div class="w-8 h-8 border-2 border-zinc-700 border-t-white rounded-full animate-spin"></div>
+      <p class="text-xs font-mono text-zinc-400 tracking-wider uppercase">Connecting to game server...</p>
+    </section>
+
+    <!-- -1. ANIMATED HOME PAGE -->
+    <section id="view-home" class="hidden fade-in flex-1 flex flex-col justify-center items-center text-center relative py-6">
+      <!-- Ambient Background Glows -->
+      <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute top-[18%] left-[12%] w-56 h-56 rounded-full bg-amber-500/15 blur-3xl animate-glow"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-64 h-64 rounded-full bg-emerald-500/15 blur-3xl animate-glow" style="animation-delay: 2s;"></div>
+        <div class="absolute top-[45%] right-[25%] w-44 h-44 rounded-full bg-sky-500/10 blur-3xl animate-glow" style="animation-delay: 1s;"></div>
+      </div>
+
+      <!-- Floating Nostalgia Paper Chits & Icons -->
+      <div class="relative w-full max-w-sm h-48 mb-4 flex items-center justify-center select-none">
+        <!-- Floating Chit 1: Raja -->
+        <div class="animate-float-slow absolute left-2 top-4 w-20 h-24 rounded-2xl bg-card border border-amber-500/40 shadow-2xl flex flex-col items-center justify-center gap-1" style="--tw-rotate: -12deg;">
+          <span class="text-2xl">👑</span>
+          <span class="text-[10px] font-mono font-bold text-amber-400">RAJA</span>
+        </div>
+        <!-- Floating Chit 2: Bingo -->
+        <div class="animate-float-alt absolute right-2 top-6 w-20 h-24 rounded-2xl bg-card border border-sky-500/40 shadow-2xl flex flex-col items-center justify-center gap-1" style="--tw-rotate: 10deg;">
+          <span class="text-2xl">🔢</span>
+          <span class="text-[10px] font-mono font-bold text-sky-400">BINGO</span>
+        </div>
+        <!-- Center Folded Emblem -->
+        <div class="relative z-10 w-24 h-28 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-emerald-500 p-[2px] shadow-2xl animate-float-slow" style="--tw-rotate: 2deg; animation-delay: 0.4s;">
+          <div class="w-full h-full rounded-[22px] bg-zinc-950 flex flex-col items-center justify-center gap-1.5">
+            <span class="text-4xl">🎭</span>
+            <span class="text-[9px] font-mono tracking-widest uppercase text-zinc-400">PLAY</span>
+          </div>
+        </div>
+        <!-- Mini Badge -->
+        <div class="animate-float-alt absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-card border border-borderSubtle shadow-lg text-[10px] font-mono text-emerald-400 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+          ONLINE WITH FRIENDS
+        </div>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="space-y-3 max-w-sm">
+        <p class="font-ml text-sm text-amber-400 tracking-wide">നൊസ്റ്റാൾജിയ തിരികെ വരുന്നു</p>
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Classic<br/>
+          <span class="bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 bg-clip-text text-transparent">Mallu Games</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed pt-1">
+          Back-of-the-notebook school legends, reimagined for your phone. Create a room, share a QR code, and play live with your gang.
+        </p>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="w-full max-w-xs flex flex-col gap-2.5 mt-7">
+        <button id="btn-home-explore" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.97] shadow-lg flex items-center justify-center gap-2 group">
+          <span>Start Playing</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-nav="view-rules" class="nav-pill-btn py-2.5 px-4 rounded-xl bg-card border border-borderSubtle hover:border-zinc-500 text-xs font-semibold transition active:scale-95">
+            How to Play
+          </button>
+          <button data-launch="kp" class="hub-game-card py-2.5 px-4 rounded-xl bg-amber-500/10 border border-amber-500/40 hover:border-amber-400 text-amber-400 text-xs font-semibold transition active:scale-95">
+            Quick: KP 👑
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini Stats Strip -->
+      <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-borderSubtle w-full max-w-xs text-center">
+        <div>
+          <div class="font-mono font-extrabold text-base">2</div>
+          <div class="text-[10px] text-zinc-500 uppercase tracking-wider">Classics</div>
+        </div>
+        <div>
+          <div class="font-mono font-extrabold text-base">4–8</div>
+          <div class="text-[10px] text-zinc-500 uppercase tracking-wider">Players</div>
+        </div>
+        <div>
+          <div class="font-mono font-extrabold text-base">LIVE</div>
+          <div class="text-[10px] text-zinc-500 uppercase tracking-wider">QR Sync</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 0. ARCADE HUB HOME SCREEN -->
+    <section id="view-hub" class="hidden fade-in flex-1 flex flex-col justify-center gap-6">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-borderSubtle text-[11px] font-mono text-zinc-400 uppercase tracking-widest mb-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          Kerala Nostalgia Pack
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Classic Mallu<br/><span class="text-zinc-400">Games</span></h2>
+        <p class="font-ml text-sm text-zinc-400">നോട്ട്ബുക്കിന്റെ അവസാന പേജിലെ കളികൾ</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Card 1: Kallanum Policum -->
+        <button data-launch="kp" class="hub-game-card w-full text-left bg-card border border-borderSubtle hover:border-amber-500/60 rounded-2xl p-4 flex items-center gap-4 transition active:scale-[0.98] group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl flex-shrink-0">
+            👑
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-base tracking-tight">Kallanum Policum</h3>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-700/50 text-emerald-400">ONLINE</span>
+            </div>
+            <p class="font-ml text-xs text-zinc-400">കള്ളനും പോലീസും</p>
+            <p class="text-[11px] text-zinc-500 mt-1">4–8 players · Folded paper chits · Live QR rooms</p>
+          </div>
+        </button>
+
+        <!-- Card 2: Bingo -->
+        <button data-launch="bingo" class="hub-game-card w-full text-left bg-card border border-borderSubtle hover:border-sky-500/60 rounded-2xl p-4 flex items-center gap-4 transition active:scale-[0.98] group">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-3xl flex-shrink-0">
+            🔢
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-base tracking-tight">Bingo 5×5</h3>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-700/50 text-emerald-400">ONLINE</span>
+            </div>
+            <p class="font-ml text-xs text-zinc-400">ബിങ്കോ (1–25)</p>
+            <p class="text-[11px] text-zinc-500 mt-1">Play online with friends · Live QR rooms · First to B-I-N-G-O wins</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 0.5 HOW TO PLAY / RULES PAGE -->
+    <section id="view-rules" class="hidden fade-in flex-1 flex flex-col gap-5 py-2">
+      <div class="space-y-1">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Guide</span>
+        <h2 class="text-2xl font-extrabold tracking-tight">How to Play</h2>
+        <p class="text-xs text-zinc-400">Quick rules so everyone at the table is on the same page.</p>
+      </div>
+
+      <!-- Kallanum Policum Rules Card -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-xl">👑</div>
+          <div>
+            <h3 class="font-bold text-sm">Kallanum Policum</h3>
+            <p class="font-ml text-[11px] text-zinc-400">കള്ളനും പോലീസും · 4–8 Players</p>
+          </div>
+        </div>
+        <ol class="text-xs text-zinc-300 space-y-2 list-decimal list-inside leading-relaxed">
+          <li>One admin creates a room and shares the <strong>4-letter code</strong> or <strong>QR code</strong>.</li>
+          <li>Each player secretly receives a folded paper chit — <strong>only 1 Kallan</strong> is dealt per round.</li>
+          <li>The <strong>Raja (1000)</strong> reveals themselves and summons the <strong>Police (100)</strong>.</li>
+          <li>The Police guesses who the <strong>Kallan (0)</strong> is. Guess right and everyone keeps their points; guess wrong and the Kallan steals the Police's 100 points!</li>
+        </ol>
+      </div>
+
+      <!-- Bingo 5x5 Rules Card -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-xl">🔢</div>
+          <div>
+            <h3 class="font-bold text-sm">Bingo 5×5</h3>
+            <p class="font-ml text-[11px] text-zinc-400">ബിങ്കോ (1–25) · Online or vs Bot</p>
+          </div>
+        </div>
+        <ol class="text-xs text-zinc-300 space-y-2 list-decimal list-inside leading-relaxed">
+          <li>Everyone gets a shuffled <strong>5×5 grid</strong> with numbers <strong>1 to 25</strong>.</li>
+          <li>Players take turns calling out a number — it gets struck off on every board simultaneously.</li>
+          <li>Every completed row, column, or diagonal crosses out one letter of <strong>B-I-N-G-O</strong>.</li>
+          <li>The first player to complete <strong>5 lines</strong> shouts BINGO and wins!</li>
+        </ol>
+      </div>
+
+      <button data-nav="view-hub" class="nav-pill-btn w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98]">
+        Choose a Game →
+      </button>
+    </section>
+
+    <!-- 1. LANDING SCREEN (Kallanum Policum) -->
+    <section id="view-landing" class="hidden fade-in flex-1 flex flex-col justify-center gap-6">
+      <div class="text-center space-y-2 mb-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-borderSubtle text-[11px] font-mono text-zinc-400 uppercase tracking-widest mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Live Multiplayer
+        </div>
+        <h2 class="text-4xl font-extrabold tracking-tight">Kallanum<br/><span class="text-zinc-400">Policum</span></h2>
+        <p class="font-ml text-base text-zinc-400">കള്ളനും പോലീസും</p>
+        <p class="text-xs text-zinc-500 max-w-xs mx-auto pt-1">Classic Kerala paper-chit game. Fold, bluff, investigate, and steal the points — live on your phones.</p>
+      </div>
+
+      <!-- Player Name Input Card -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <label for="input-player-name" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Nickname</label>
+          <input id="input-player-name" type="text" maxlength="16" placeholder="e.g. Appu, Unni, Meera"
+            class="w-full bg-surface border border-borderSubtle focus:border-white rounded-xl px-4 py-3 text-sm font-medium outline-none transition placeholder:text-zinc-600" />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 pt-1">
+          <button id="btn-show-create" class="w-full py-3.5 px-4 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98] flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Create Room (Admin)
+          </button>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-borderSubtle"></div>
+            <span class="flex-shrink mx-3 text-[10px] font-mono text-zinc-600 uppercase">or join with code</span>
+            <div class="flex-grow border-t border-borderSubtle"></div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="input-join-code" type="text" maxlength="4" placeholder="K7P2"
+              class="w-28 bg-surface border border-borderSubtle focus:border-white rounded-xl px-3 py-3 text-center font-mono text-base font-bold uppercase tracking-[0.2em] outline-none transition placeholder:text-zinc-600" />
+            <button id="btn-join-room" class="flex-1 py-3 px-4 rounded-xl bg-zinc-900 border border-borderSubtle hover:border-white text-white font-semibold text-sm transition active:scale-[0.98]">
+              Join Room
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Role Legend -->
+      <div class="grid grid-cols-4 gap-2 text-center">
+        <div class="bg-surface border border-borderSubtle rounded-xl p-2.5">
+          <div class="text-lg">👑</div>
+          <div class="text-[10px] font-semibold mt-1">Raja</div>
+          <div class="text-[10px] font-mono text-amber-400">1000</div>
+        </div>
+        <div class="bg-surface border border-borderSubtle rounded-xl p-2.5">
+          <div class="text-lg">📜</div>
+          <div class="text-[10px] font-semibold mt-1">Manthri</div>
+          <div class="text-[10px] font-mono text-sky-400">500</div>
+        </div>
+        <div class="bg-surface border border-borderSubtle rounded-xl p-2.5">
+          <div class="text-lg">🕵️</div>
+          <div class="text-[10px] font-semibold mt-1">Police</div>
+          <div class="text-[10px] font-mono text-emerald-400">100</div>
+        </div>
+        <div class="bg-surface border border-borderSubtle rounded-xl p-2.5">
+          <div class="text-lg">🎭</div>
+          <div class="text-[10px] font-semibold mt-1">Kallan</div>
+          <div class="text-[10px] font-mono text-rose-400">0*</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ADMIN CREATE SETUP -->
+    <section id="view-create" class="hidden fade-in flex-1 flex flex-col justify-center gap-5">
+      <button id="btn-back-landing" class="self-start flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        Back
+      </button>
+
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Room Setup</h2>
+        <p class="text-xs text-zinc-400 mt-1">Configure your table. Roles scale automatically.</p>
+      </div>
+
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-6">
+        <!-- Player Count -->
+        <div>
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-3">Number of Players</label>
+          <div id="select-player-count" class="grid grid-cols-5 gap-2">
+            <button data-count="4" class="count-btn py-3 rounded-xl border font-mono font-bold text-sm transition bg-white text-black border-white">4</button>
+            <button data-count="5" class="count-btn py-3 rounded-xl border font-mono font-bold text-sm transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">5</button>
+            <button data-count="6" class="count-btn py-3 rounded-xl border font-mono font-bold text-sm transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">6</button>
+            <button data-count="7" class="count-btn py-3 rounded-xl border font-mono font-bold text-sm transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">7</button>
+            <button data-count="8" class="count-btn py-3 rounded-xl border font-mono font-bold text-sm transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">8</button>
+          </div>
+          <div id="role-pool-preview" class="mt-3 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Rounds -->
+        <div>
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-3">Total Rounds</label>
+          <div id="select-rounds" class="grid grid-cols-3 gap-2">
+            <button data-rounds="5" class="rounds-btn py-2.5 rounded-xl border font-mono font-bold text-xs transition bg-white text-black border-white">5 Rounds</button>
+            <button data-rounds="10" class="rounds-btn py-2.5 rounded-xl border font-mono font-bold text-xs transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">10 Rounds</button>
+            <button data-rounds="999" class="rounds-btn py-2.5 rounded-xl border font-mono font-bold text-xs transition bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500">Endless ∞</button>
+          </div>
+        </div>
+
+        <button id="btn-confirm-create" class="w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98]">
+          Generate Room Code & QR
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. LOBBY VIEW -->
+    <section id="view-lobby" class="hidden fade-in flex-1 flex flex-col gap-5">
+      <!-- Room Code + QR Card -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 flex flex-col items-center text-center gap-4">
+        <div class="space-y-1">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Join Code</span>
+          <div id="lobby-room-code" class="font-mono text-4xl font-extrabold tracking-[0.25em] text-white pl-[0.25em]">----</div>
+        </div>
+
+        <!-- QR Code Box -->
+        <div class="p-3 bg-white rounded-2xl shadow-lg">
+          <img id="lobby-qr-img" src="" alt="Room QR Code" class="w-40 h-40 object-contain rounded-lg" onerror="this.src='https://placehold.co/160x160/161616/ffffff?text=QR+Code'" />
+        </div>
+        <p class="text-[11px] text-zinc-500">Scan with phone camera to join instantly</p>
+
+        <!-- Share Actions -->
+        <div class="w-full grid grid-cols-2 gap-2 pt-1">
+          <button id="btn-copy-link" class="py-2.5 px-3 rounded-xl bg-surface border border-borderSubtle hover:border-zinc-400 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Link
+          </button>
+          <button id="btn-share-whatsapp" class="py-2.5 px-3 rounded-xl bg-emerald-950/60 border border-emerald-800/60 hover:border-emerald-500 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 2 .9 2.1.1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.8-.1 1.4z"/></svg>
+            WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Players List Card -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Players Joined</span>
+          <span id="lobby-player-counter" class="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-surface border border-borderSubtle">0 / 4</span>
+        </div>
+        <div id="lobby-players-list" class="space-y-2"></div>
+
+        <!-- Admin Controls -->
+        <div id="admin-lobby-controls" class="hidden pt-2 space-y-2">
+          <button id="btn-start-game" disabled class="w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-200 transition active:scale-[0.98]">
+            Waiting for players...
+          </button>
+          <button id="btn-fill-bots" class="w-full py-2.5 rounded-xl bg-surface border border-borderSubtle hover:border-zinc-500 text-zinc-300 text-xs font-medium transition active:scale-[0.98]">
+            + Add Bot Player (for quick testing)
+          </button>
+        </div>
+
+        <!-- Non-admin Waiting Message -->
+        <div id="player-lobby-waiting" class="hidden text-center py-2 text-xs text-zinc-400 flex items-center justify-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-ping"></span>
+          Waiting for Admin to start the game...
+        </div>
+      </div>
+
+      <button id="btn-leave-room" class="self-center text-xs text-zinc-500 hover:text-rose-400 transition py-2">
+        Leave Room
+      </button>
+    </section>
+
+    <!-- 4. ACTIVE GAMEPLAY VIEW -->
+    <section id="view-game" class="hidden fade-in flex-1 flex flex-col gap-5">
+      <!-- Round Header -->
+      <div class="flex items-center justify-between bg-card border border-borderSubtle rounded-2xl px-4 py-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-500">Round</span>
+          <div id="game-round-label" class="font-mono text-base font-bold leading-tight">1 / 5</div>
+        </div>
+        <div id="game-phase-badge" class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-surface border border-borderSubtle text-zinc-200">
+          Deal Phase
+        </div>
+      </div>
+
+      <!-- Secret Paper Chit Card (3D Flip) -->
+      <div class="flex flex-col items-center gap-3">
+        <div class="perspective-1000 w-full max-w-[280px] h-56 cursor-pointer" id="chit-container">
+          <div id="chit-inner" class="relative w-full h-full transform-style-3d">
+            <!-- FRONT (Folded Paper) -->
+            <div class="absolute inset-0 backface-hidden paper-fold border border-zinc-700 rounded-3xl flex flex-col items-center justify-center p-6 text-center select-none animate-pulse-border">
+              <div class="w-14 h-14 rounded-2xl bg-zinc-900/90 border border-zinc-700 flex items-center justify-center mb-3">
+                <svg class="w-7 h-7 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <p class="text-sm font-bold tracking-tight">Secret Paper Chit</p>
+              <p class="text-[11px] text-zinc-400 mt-1">Tap to peek at your role</p>
+              <span class="mt-4 text-[10px] font-mono uppercase tracking-widest text-zinc-500">Keep it hidden</span>
+            </div>
+
+            <!-- BACK (Revealed Role) -->
+            <div id="chit-back" class="absolute inset-0 backface-hidden rotate-y-180 bg-card border-2 border-zinc-600 rounded-3xl flex flex-col items-center justify-center p-6 text-center select-none">
+              <div id="my-role-emoji" class="text-5xl mb-2">👑</div>
+              <div id="my-role-name" class="text-2xl font-extrabold tracking-tight">Raja</div>
+              <div id="my-role-ml" class="font-ml text-xs text-zinc-400 mt-0.5">രാജാവ്</div>
+              <div id="my-role-points" class="mt-3 px-3 py-1 rounded-full bg-surface border border-borderSubtle font-mono text-sm font-bold text-amber-400">1000 PTS</div>
+              <p class="text-[10px] text-zinc-500 mt-3">Tap again to fold & hide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Phase Action Box -->
+      <div id="phase-action-area" class="bg-card border border-borderSubtle rounded-2xl p-4 space-y-3">
+        <!-- Populated dynamically based on phase & role -->
+      </div>
+
+      <!-- Table Players Status Grid -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Players at Table</span>
+          <span id="table-suspect-hint" class="hidden text-[11px] font-mono text-emerald-400 font-bold">Pick 1 suspect</span>
+        </div>
+        <div id="game-players-grid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 5. GAME OVER / PODIUM VIEW -->
+    <section id="view-gameover" class="hidden fade-in flex-1 flex flex-col justify-center gap-6">
+      <div class="text-center space-y-2">
+        <div class="text-5xl">🏆</div>
+        <h2 class="text-3xl font-extrabold tracking-tight">Game Over!</h2>
+        <p class="text-xs text-zinc-400 font-ml">കളി അവസാനിച്ചു</p>
+      </div>
+
+      <div id="podium-list" class="space-y-2.5"></div>
+
+      <div class="space-y-2 pt-2">
+        <button id="btn-play-again" class="hidden w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98]">
+          Play Again (Reset Scores)
+        </button>
+        <button id="btn-exit-gameover" class="w-full py-3 rounded-xl bg-card border border-borderSubtle hover:border-zinc-500 text-sm font-semibold transition active:scale-[0.98]">
+          Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- 5.5 BINGO 5x5 LANDING SCREEN -->
+    <section id="view-bingo-landing" class="hidden fade-in flex-1 flex flex-col justify-center gap-6">
+      <div class="text-center space-y-2 mb-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card border border-borderSubtle text-[11px] font-mono text-zinc-400 uppercase tracking-widest mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          Classic 5×5 Grid
+        </div>
+        <h2 class="text-4xl font-extrabold tracking-tight">Bingo<br/><span class="text-sky-400">5×5</span></h2>
+        <p class="font-ml text-base text-zinc-400">ബിങ്കോ (1–25)</p>
+        <p class="text-xs text-zinc-500 max-w-xs mx-auto pt-1">Strike out numbers 1 to 25. First to complete 5 lines and spell B-I-N-G-O wins!</p>
+      </div>
+
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div>
+          <label for="input-bingo-player-name" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Nickname</label>
+          <input id="input-bingo-player-name" type="text" maxlength="16" placeholder="e.g. Appu, Unni, Meera"
+            class="w-full bg-surface border border-borderSubtle focus:border-sky-400 rounded-xl px-4 py-3 text-sm font-medium outline-none transition placeholder:text-zinc-600" />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 pt-1">
+          <!-- Online: Create Room -->
+          <button id="btn-bingo-landing-create" class="w-full py-3.5 px-4 rounded-xl bg-sky-400 text-black font-bold text-sm hover:bg-sky-300 transition active:scale-[0.98] flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Create Online Room (Friends)
+          </button>
+
+          <!-- Online: Join Room -->
+          <div class="flex gap-2">
+            <input id="input-bingo-landing-code" type="text" maxlength="4" placeholder="CODE"
+              class="w-28 bg-surface border border-borderSubtle focus:border-sky-400 rounded-xl px-3 py-3 text-center font-mono text-base font-bold uppercase tracking-[0.2em] outline-none transition placeholder:text-zinc-600" />
+            <button id="btn-bingo-landing-join" class="flex-1 py-3 px-4 rounded-xl bg-zinc-900 border border-borderSubtle hover:border-sky-400 text-white font-semibold text-sm transition active:scale-[0.98]">
+              Join Room
+            </button>
+          </div>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-borderSubtle"></div>
+            <span class="flex-shrink mx-3 text-[10px] font-mono text-zinc-600 uppercase">or practice solo</span>
+            <div class="flex-grow border-t border-borderSubtle"></div>
+          </div>
+
+          <!-- Offline: Play vs Bot -->
+          <button id="btn-bingo-landing-bot" class="w-full py-3 px-4 rounded-xl bg-surface border border-borderSubtle hover:border-zinc-400 text-zinc-200 font-semibold text-sm transition active:scale-[0.98] flex items-center justify-center gap-2">
+            <span>🤖</span>
+            <span>Play vs Bot (Solo)</span>
+          </button>
+        </div>
+      </div>
+
+      <button data-nav="view-hub" class="nav-pill-btn self-center text-xs text-zinc-500 hover:text-white transition py-1">
+        ← Back to Games
+      </button>
+    </section>
+
+    <!-- 6. BINGO 5x5 GAME VIEW -->
+    <section id="view-bingo" class="hidden fade-in flex-1 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-bingo-back-landing" title="Back to Bingo Menu" class="w-8 h-8 rounded-xl bg-card border border-borderSubtle hover:border-zinc-400 flex items-center justify-center transition active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight leading-tight">Bingo 5×5</h2>
+            <p class="text-[11px] text-zinc-400 font-ml">ആദ്യം B-I-N-G-O പൂർത്തിയാക്കുന്നവർ വിജയിക്കും</p>
+          </div>
+        </div>
+        <button id="btn-bingo-restart" class="px-3 py-1.5 rounded-xl bg-card border border-borderSubtle hover:border-zinc-400 text-xs font-semibold transition active:scale-95">
+          New Game
+        </button>
+      </div>
+
+      <!-- Online / Local Mode Toggle + Room Bar -->
+      <div class="bg-card border border-borderSubtle rounded-2xl p-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="bingo-mode-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-950/60 border border-sky-700/50 text-sky-400">VS BOT</span>
+          <span id="bingo-room-label" class="text-xs font-mono text-zinc-400 truncate">Solo Practice</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-bingo-create-online" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 text-[11px] font-semibold hover:border-emerald-400 transition active:scale-95">
+            Host Room
+          </button>
+          <button id="btn-bingo-join-online" class="px-2.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-zinc-200 text-[11px] font-semibold hover:border-zinc-400 transition active:scale-95">
+            Join
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Join Box (hidden by default) -->
+      <div id="bingo-join-box" class="hidden bg-card border border-borderSubtle rounded-2xl p-3 flex gap-2">
+        <input id="input-bingo-code" type="text" maxlength="4" placeholder="CODE"
+          class="w-24 bg-surface border border-borderSubtle focus:border-white rounded-xl px-3 py-2 text-center font-mono text-sm font-bold uppercase tracking-widest outline-none" />
+        <button id="btn-bingo-join-confirm" class="flex-1 py-2 px-3 rounded-xl bg-white text-black font-bold text-xs hover:bg-zinc-200 transition active:scale-95">
+          Join Online Bingo
+        </button>
+      </div>
+
+      <!-- B-I-N-G-O Letters Strip -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-card border border-borderSubtle rounded-2xl p-3 text-center">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">You</div>
+          <div id="bingo-letters-player" class="flex justify-center gap-1.5 font-mono font-extrabold text-lg"></div>
+        </div>
+        <div class="bg-card border border-borderSubtle rounded-2xl p-3 text-center">
+          <div id="bingo-opponent-label" class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Opponent (Bot)</div>
+          <div id="bingo-letters-bot" class="flex justify-center gap-1.5 font-mono font-extrabold text-lg"></div>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div id="bingo-status" class="text-center text-xs font-semibold py-2 px-3 rounded-xl bg-surface border border-borderSubtle text-zinc-200">
+        Your turn — tap any number to call it!
+      </div>
+
+      <!-- Player 5x5 Grid -->
+      <div id="bingo-pad-container" class="bg-card border-2 border-borderSubtle rounded-2xl p-3 sm:p-4 transition-all duration-300">
+        <div id="bingo-grid" class="grid grid-cols-5 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- 6.5 BINGO RESULT PAGE -->
+    <section id="view-bingo-result" class="hidden fade-in flex-1 flex flex-col justify-center gap-6">
+      <div class="text-center space-y-2">
+        <div id="bingo-result-emoji" class="text-6xl">🏆</div>
+        <h2 id="bingo-result-title" class="text-3xl font-extrabold tracking-tight">BINGO!</h2>
+        <p id="bingo-result-subtitle" class="text-sm text-zinc-400">You completed all 5 lines first!</p>
+      </div>
+
+      <div class="bg-card border border-borderSubtle rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="bingo-result-you-name" class="text-sm font-bold">You</span>
+          <span id="bingo-result-you-score" class="font-mono text-xs font-bold text-sky-400">5 / 5 Lines</span>
+        </div>
+        <div id="bingo-result-you-letters" class="flex justify-center gap-2 font-mono font-extrabold text-xl"></div>
+
+        <div class="border-t border-borderSubtle pt-4 flex items-center justify-between">
+          <span id="bingo-result-opp-name" class="text-sm font-bold text-zinc-300">Opponent</span>
+          <span id="bingo-result-opp-score" class="font-mono text-xs font-bold text-rose-400">0 / 5 Lines</span>
+        </div>
+        <div id="bingo-result-opp-letters" class="flex justify-center gap-2 font-mono font-extrabold text-xl"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="btn-bingo-result-rematch" class="w-full py-3.5 rounded-xl bg-sky-400 text-black font-bold text-sm hover:bg-sky-300 transition active:scale-[0.98]">
+          Play Again
+        </button>
+        <button id="btn-bingo-result-menu" class="w-full py-3 rounded-xl bg-card border border-borderSubtle hover:border-zinc-500 text-sm font-semibold transition active:scale-[0.98]">
+          Back to Bingo Menu
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE LEADERBOARD DRAWER / MODAL -->
+  <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-surface border-t sm:border border-borderSubtle rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] flex flex-col gap-4 fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <span>Leaderboard</span>
+            <span class="text-xs font-mono font-normal text-zinc-500">LIVE</span>
+          </h3>
+        </div>
+        <button id="btn-close-leaderboard" class="w-8 h-8 rounded-full bg-card border border-borderSubtle flex items-center justify-center hover:border-zinc-400 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="leaderboard-content" class="overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Firebase + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- Role Definitions ---
+    const ROLE_META = {
+      Raja:      { emoji: '👑', ml: 'രാജാവ്',   points: 1000, color: 'text-amber-500',   border: 'border-amber-500/60' },
+      Rani:      { emoji: '👸', ml: 'റാണി',     points: 800,  color: 'text-fuchsia-500', border: 'border-fuchsia-500/60' },
+      Manthri:   { emoji: '📜', ml: 'മന്ത്രി',   points: 500,  color: 'text-sky-500',     border: 'border-sky-500/60' },
+      Senapathi: { emoji: '⚔️', ml: 'സേനാപതി',  points: 400,  color: 'text-orange-500',  border: 'border-orange-500/60' },
+      Sipahi:    { emoji: '🛡️', ml: 'ശിപായി',   points: 300,  color: 'text-indigo-500',  border: 'border-indigo-500/60' },
+      Kaval:     { emoji: '🗡️', ml: 'കാവൽക്കാരൻ', points: 200,  color: 'text-teal-500',    border: 'border-teal-500/60' },
+      Police:    { emoji: '🕵️', ml: 'പോലീസ്',   points: 100,  color: 'text-emerald-500', border: 'border-emerald-500/60' },
+      Kallan:    { emoji: '🎭', ml: 'കള്ളൻ',    points: 0,    color: 'text-rose-500',    border: 'border-rose-500/60' },
+    };
+
+    function getRolePool(count) {
+      // Strictly ONE Kallan across all player counts (4 to 8)
+      if (count === 4) return ['Raja', 'Manthri', 'Police', 'Kallan'];
+      if (count === 5) return ['Raja', 'Rani', 'Manthri', 'Police', 'Kallan'];
+      if (count === 6) return ['Raja', 'Rani', 'Manthri', 'Sipahi', 'Police', 'Kallan'];
+      if (count === 7) return ['Raja', 'Rani', 'Manthri', 'Senapathi', 'Sipahi', 'Police', 'Kallan'];
+      return ['Raja', 'Rani', 'Manthri', 'Senapathi', 'Sipahi', 'Kaval', 'Police', 'Kallan'];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    // --- App & Firebase State ---
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'classic-mallu-games';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useLocalFallback = false;
+
+    const sessionPlayerId = (() => {
+      let id = localStorage.getItem('kp_player_id');
+      if (!id) {
+        id = 'p_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('kp_player_id', id);
+      }
+      return id;
+    })();
+
+    const state = {
+      roomCode: localStorage.getItem('kp_active_room') || null,
+      room: null,
+      unsubscribe: null,
+      selectedPlayerCount: 4,
+      selectedRounds: 5,
+      isChitFlipped: false,
+      selectedSuspects: []
+    };
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+        : type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200'
+        : 'bg-zinc-900/95 border-zinc-700 text-zinc-100';
+      el.className = `px-4 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 fade-in ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    let currentViewId = 'view-loading';
+    let transitionTimer = null;
+
+    function showView(viewId) {
+      const allViews = ['view-loading', 'view-home', 'view-hub', 'view-rules', 'view-landing', 'view-create', 'view-lobby', 'view-game', 'view-gameover', 'view-bingo-landing', 'view-bingo', 'view-bingo-result'];
+
+      const applySwitch = () => {
+        allViews.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('page-exit');
+          const isTarget = id === viewId;
+          el.classList.toggle('hidden', !isTarget);
+          if (isTarget) {
+            el.classList.remove('fade-in');
+            void el.offsetWidth; // trigger reflow for smooth replay
+            el.classList.add('fade-in');
+          }
+        });
+        currentViewId = viewId;
+
+        const showHeaderControls = ['view-lobby', 'view-game', 'view-gameover'].includes(viewId) && state.roomCode;
+        document.getElementById('header-room-controls').classList.toggle('hidden', !showHeaderControls);
+        document.getElementById('header-room-controls').classList.toggle('flex', showHeaderControls);
+        document.getElementById('btn-home-pill').classList.toggle('hidden', ['view-home', 'view-loading'].includes(viewId));
+        if (state.roomCode) {
+          document.getElementById('header-room-code').textContent = state.roomCode;
+        }
+
+        // Highlight active top nav pill
+        document.querySelectorAll('.nav-pill').forEach(pill => {
+          const target = pill.dataset.nav;
+          const isGameSub = target === 'view-hub' && ['view-landing', 'view-create', 'view-lobby', 'view-game', 'view-gameover', 'view-bingo-landing', 'view-bingo', 'view-bingo-result'].includes(viewId);
+          pill.classList.toggle('nav-pill-active', target === viewId || isGameSub);
+        });
+      };
+
+      if (currentViewId && currentViewId !== viewId && currentViewId !== 'view-loading') {
+        const currentEl = document.getElementById(currentViewId);
+        if (currentEl && !currentEl.classList.contains('hidden')) {
+          currentEl.classList.remove('fade-in');
+          currentEl.classList.add('page-exit');
+          clearTimeout(transitionTimer);
+          transitionTimer = setTimeout(applySwitch, 160);
+          return;
+        }
+      }
+      applySwitch();
+    }
+
+    function getRoomRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'kp_rooms', code);
+    }
+
+    async function saveRoomState(code, data) {
+      if (useLocalFallback) {
+        localStorage.setItem('kp_room_' + code, JSON.stringify(data));
+        state.room = data;
+        renderRoom();
+        return;
+      }
+      await setDoc(getRoomRef(code), data);
+    }
+
+    async function updateRoomState(code, partial) {
+      if (useLocalFallback) {
+        const merged = { ...state.room, ...partial };
+        localStorage.setItem('kp_room_' + code, JSON.stringify(merged));
+        state.room = merged;
+        renderRoom();
+        return;
+      }
+      await updateDoc(getRoomRef(code), partial);
+    }
+
+    // --- Initialize Firebase ---
+    async function initApp() {
+      try {
+        if (typeof __firebase_config !== 'undefined') {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+        } else {
+          useLocalFallback = true;
+        }
+      } catch (err) {
+        console.warn('Firebase init fallback:', err);
+        useLocalFallback = true;
+      }
+
+      // Check saved name
+      const savedName = localStorage.getItem('kp_player_name');
+      if (savedName) document.getElementById('input-player-name').value = savedName;
+
+      // Check URL ?room=CODE
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get('room');
+      if (urlRoom) {
+        document.getElementById('input-join-code').value = urlRoom.toUpperCase().slice(0, 4);
+      }
+
+      // Auto-rejoin if session has active room or direct ?room= link
+      if (urlRoom) {
+        showView('view-landing');
+      } else if (state.roomCode) {
+        await subscribeToRoom(state.roomCode, true);
+      } else {
+        showView('view-home');
+      }
+    }
+
+    // --- Role Pool Preview in Setup ---
+    function renderRolePoolPreview() {
+      const pool = getRolePool(state.selectedPlayerCount);
+      const container = document.getElementById('role-pool-preview');
+      container.innerHTML = pool.map(r => {
+        const m = ROLE_META[r];
+        return `<span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-surface border border-borderSubtle ${m.color}">${m.emoji} ${r} (${m.points})</span>`;
+      }).join('');
+    }
+
+    // --- Subscribe to Room ---
+    async function subscribeToRoom(code, isAutoRejoin = false) {
+      if (state.unsubscribe) { state.unsubscribe(); state.unsubscribe = null; }
+      state.roomCode = code;
+      localStorage.setItem('kp_active_room', code);
+
+      if (useLocalFallback) {
+        const raw = localStorage.getItem('kp_room_' + code);
+        if (!raw) {
+          if (isAutoRejoin) { localStorage.removeItem('kp_active_room'); state.roomCode = null; showView('view-landing'); return; }
+          showToast('Room not found', 'error');
+          return;
+        }
+        state.room = JSON.parse(raw);
+        renderRoom();
+        return;
+      }
+
+      state.unsubscribe = onSnapshot(getRoomRef(code), (snap) => {
+        if (!snap.exists()) {
+          if (isAutoRejoin) {
+            localStorage.removeItem('kp_active_room');
+            state.roomCode = null;
+            showView('view-landing');
+          } else {
+            showToast('Room no longer exists', 'error');
+          }
+          return;
+        }
+        const prevRound = state.room?.round;
+        const prevPhase = state.room?.phase;
+        state.room = snap.data();
+
+        // Reset local chit flip when new round starts
+        if (prevRound !== state.room.round || (prevPhase !== 'deal' && state.room.phase === 'deal')) {
+          state.isChitFlipped = false;
+          state.selectedSuspects = [];
+        }
+
+        // Trigger confetti on round result if Police won or Game Over
+        if (prevPhase !== 'result' && state.room.phase === 'result' && state.room.lastResult?.correct) {
+          if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+        }
+        if (prevPhase !== 'gameover' && state.room.phase === 'gameover') {
+          if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, origin: { y: 0.6 } });
+        }
+
+        renderRoom();
+      }, (err) => {
+        console.error('Snapshot error:', err);
+        showToast('Connection error. Please refresh.', 'error');
+      });
+    }
+
+    // --- Render Room based on current phase ---
+    function renderRoom() {
+      const room = state.room;
+      if (!room) return;
+      const me = room.players?.[sessionPlayerId];
+      const isAdmin = room.adminId === sessionPlayerId;
+
+      if (room.phase === 'lobby') {
+        showView('view-lobby');
+        document.getElementById('lobby-room-code').textContent = room.code;
+        const joinUrl = `${window.location.origin}${window.location.pathname}?room=${room.code}`;
+        document.getElementById('lobby-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(joinUrl)}`;
+
+        const playersList = Object.values(room.players || {}).sort((a, b) => a.joinedAt - b.joinedAt);
+        document.getElementById('lobby-player-counter').textContent = `${playersList.length} / ${room.maxPlayers}`;
+
+        document.getElementById('lobby-players-list').innerHTML = playersList.map(p => `
+          <div class="flex items-center justify-between bg-surface border border-borderSubtle rounded-xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold font-mono text-zinc-200">${p.name.slice(0, 2).toUpperCase()}</div>
+              <div>
+                <div class="text-sm font-semibold flex items-center gap-1.5">
+                  ${p.name}
+                  ${p.id === sessionPlayerId ? '<span class="text-[10px] font-mono text-zinc-500">(you)</span>' : ''}
+                  ${p.isBot ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">BOT</span>' : ''}
+                </div>
+              </div>
+            </div>
+            ${p.id === room.adminId ? '<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-700/50 text-amber-300">ADMIN</span>' : '<span class="text-[10px] font-mono text-emerald-400">READY</span>'}
+          </div>
+        `).join('');
+
+        document.getElementById('admin-lobby-controls').classList.toggle('hidden', !isAdmin);
+        document.getElementById('player-lobby-waiting').classList.toggle('hidden', isAdmin);
+
+        if (isAdmin) {
+          const btnStart = document.getElementById('btn-start-game');
+          const ready = playersList.length === room.maxPlayers;
+          btnStart.disabled = !ready;
+          btnStart.textContent = ready ? 'Start Game & Deal Chits' : `Waiting for ${room.maxPlayers - playersList.length} more player(s)...`;
+          document.getElementById('btn-fill-bots').classList.toggle('hidden', ready);
+        }
+        return;
+      }
+
+      if (room.phase === 'gameover') {
+        showView('view-gameover');
+        const sorted = Object.values(room.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+        document.getElementById('podium-list').innerHTML = sorted.map((p, i) => `
+          <div class="flex items-center justify-between p-4 rounded-2xl border ${i === 0 ? 'bg-amber-950/20 border-amber-500/50' : 'bg-card border-borderSubtle'}">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center font-mono font-extrabold text-sm ${i === 0 ? 'bg-amber-400 text-black' : i === 1 ? 'bg-zinc-300 text-black' : i === 2 ? 'bg-amber-700 text-white' : 'bg-surface text-zinc-400'}">
+                ${i + 1}
+              </div>
+              <div>
+                <div class="text-sm font-bold flex items-center gap-1.5">${p.name} ${i === 0 ? '👑' : ''}</div>
+                <div class="text-[11px] font-mono text-zinc-500">${(p.history || []).length} rounds played</div>
+              </div>
+            </div>
+            <div class="font-mono text-lg font-extrabold ${i === 0 ? 'text-amber-400' : 'text-white'}">${p.score || 0}</div>
+          </div>
+        `).join('');
+        document.getElementById('btn-play-again').classList.toggle('hidden', !isAdmin);
+        return;
+      }
+
+      // Active Gameplay: deal | reveal | investigate | result
+      showView('view-game');
+      const totalRoundsLabel = room.totalRounds >= 999 ? '∞' : room.totalRounds;
+      document.getElementById('game-round-label').textContent = `${room.round} / ${totalRoundsLabel}`;
+
+      const phaseNames = { deal: 'Deal Phase', reveal: 'Raja Calls', investigate: 'Police Hunting', result: 'Round Result' };
+      document.getElementById('game-phase-badge').textContent = phaseNames[room.phase] || room.phase;
+
+      // Update my chit
+      const myRole = room.roles?.[sessionPlayerId] || 'Kallan';
+      const meta = ROLE_META[myRole];
+      document.getElementById('my-role-emoji').textContent = meta.emoji;
+      document.getElementById('my-role-name').textContent = myRole;
+      document.getElementById('my-role-ml').textContent = meta.ml;
+      document.getElementById('my-role-points').textContent = `${meta.points} PTS`;
+      document.getElementById('my-role-points').className = `mt-3 px-3 py-1 rounded-full bg-surface border border-borderSubtle font-mono text-sm font-bold ${meta.color}`;
+      document.getElementById('chit-back').className = `absolute inset-0 backface-hidden rotate-y-180 bg-card border-2 ${meta.border} rounded-3xl flex flex-col items-center justify-center p-6 text-center select-none`;
+      document.getElementById('chit-inner').classList.toggle('rotate-y-180', state.isChitFlipped || room.phase === 'result');
+
+      // Render Phase Action Box
+      renderPhaseActionBox(room, me, myRole, isAdmin);
+
+      // Render Players Grid
+      const playersList = Object.values(room.players || {}).sort((a, b) => a.joinedAt - b.joinedAt);
+      const kallanCount = Object.values(room.roles || {}).filter(r => r === 'Kallan').length;
+      const canPoliceSelect = room.phase === 'investigate' && myRole === 'Police';
+
+      const hint = document.getElementById('table-suspect-hint');
+      hint.classList.toggle('hidden', !canPoliceSelect);
+      if (canPoliceSelect) hint.textContent = `Pick ${kallanCount} suspect${kallanCount > 1 ? 's' : ''} (${state.selectedSuspects.length}/${kallanCount})`;
+
+      document.getElementById('game-players-grid').innerHTML = playersList.map(p => {
+        const pRole = room.roles?.[p.id];
+        const isRevealed = room.revealed?.[p.id] || room.phase === 'result';
+        const pm = ROLE_META[pRole];
+        const isSelected = state.selectedSuspects.includes(p.id);
+        const canPick = canPoliceSelect && !isRevealed && p.id !== sessionPlayerId;
+        const roundDelta = room.lastResult?.deltas?.[p.id];
+
+        return `
+          <button type="button" data-player-id="${p.id}" ${canPick ? '' : 'disabled'}
+            class="suspect-card text-left p-3.5 rounded-2xl border transition relative ${
+              isSelected
+                ? 'bg-rose-950/40 border-rose-500 ring-1 ring-rose-500'
+                : isRevealed
+                ? `bg-surface ${pm.border}`
+                : canPick
+                ? 'bg-card border-zinc-600 hover:border-white cursor-pointer active:scale-[0.98]'
+                : 'bg-card border-borderSubtle opacity-90 cursor-default'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold truncate">${p.name} ${p.id === sessionPlayerId ? '<span class="text-[10px] font-mono text-zinc-500">(you)</span>' : ''}</div>
+              <div class="font-mono text-[11px] text-zinc-400">${p.score || 0}</div>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              ${isRevealed
+                ? `<span class="text-xs font-semibold ${pm.color}">${pm.emoji} ${pRole}</span>`
+                : `<span class="text-[11px] font-mono text-zinc-500">${canPick ? 'Tap to accuse' : 'Hidden chit'}</span>`
+              }
+              ${room.phase === 'result' && roundDelta !== undefined
+                ? `<span class="text-[11px] font-mono font-bold ${roundDelta > 0 ? 'text-emerald-400' : 'text-rose-400'}">+${roundDelta}</span>`
+                : ''
+              }
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Attach click listeners for Police guessing
+      if (canPoliceSelect) {
+        document.querySelectorAll('.suspect-card:not(:disabled)').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-player-id');
+            if (state.selectedSuspects.includes(pid)) {
+              state.selectedSuspects = state.selectedSuspects.filter(id => id !== pid);
+            } else {
+              if (state.selectedSuspects.length >= kallanCount) state.selectedSuspects.shift();
+              state.selectedSuspects.push(pid);
+            }
+            renderRoom();
+          });
+        });
+      }
+    }
+
+    function renderPhaseActionBox(room, me, myRole, isAdmin) {
+      const box = document.getElementById('phase-action-area');
+      const kallanCount = Object.values(room.roles || {}).filter(r => r === 'Kallan').length;
+      const rajaId = Object.keys(room.roles || {}).find(id => room.roles[id] === 'Raja');
+      const policeId = Object.keys(room.roles || {}).find(id => room.roles[id] === 'Police');
+      const rajaIsBot = room.players?.[rajaId]?.isBot;
+      const policeIsBot = room.players?.[policeId]?.isBot;
+
+      if (room.phase === 'deal') {
+        if (myRole === 'Raja') {
+          box.innerHTML = `
+            <p class="text-xs text-zinc-300">You are the <strong class="text-amber-400">Raja (👑)</strong>! Tap below to reveal yourself and summon the Police.</p>
+            <button id="btn-raja-reveal" class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition active:scale-[0.98]">
+              "Ente Manthri aaraanu? Police, find the Kallan!"
+            </button>
+          `;
+          document.getElementById('btn-raja-reveal').addEventListener('click', () => triggerRajaReveal());
+        } else {
+          box.innerHTML = `
+            <div class="flex items-center justify-center gap-2 py-2 text-xs text-zinc-400">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              Waiting for the <strong class="text-white">Raja</strong> to reveal themselves...
+            </div>
+            ${isAdmin && rajaIsBot ? `<button id="btn-bot-raja" class="w-full py-2.5 rounded-xl bg-surface border border-borderSubtle text-xs font-medium hover:border-zinc-400">Simulate Bot Raja Reveal</button>` : ''}
+          `;
+          if (isAdmin && rajaIsBot) {
+            document.getElementById('btn-bot-raja').addEventListener('click', () => triggerRajaReveal());
+          }
+        }
+        return;
+      }
+
+      if (room.phase === 'investigate') {
+        if (myRole === 'Police') {
+          const ready = state.selectedSuspects.length === kallanCount;
+          box.innerHTML = `
+            <p class="text-xs text-zinc-300">You are the <strong class="text-emerald-400">Police (🕵️)</strong>! Tap <strong>${kallanCount}</strong> hidden player${kallanCount > 1 ? 's' : ''} below to arrest the Kallan.</p>
+            <button id="btn-submit-guess" ${ready ? '' : 'disabled'} class="w-full py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm disabled:opacity-30 hover:bg-emerald-400 transition active:scale-[0.98]">
+              ${ready ? 'Arrest Suspect!' : `Select ${kallanCount - state.selectedSuspects.length} more suspect(s)`}
+            </button>
+          `;
+          document.getElementById('btn-submit-guess').addEventListener('click', () => submitPoliceGuess(state.selectedSuspects));
+        } else {
+          box.innerHTML = `
+            <div class="flex items-center justify-center gap-2 py-2 text-xs text-zinc-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <strong class="text-white">${room.players?.[policeId]?.name || 'Police'}</strong> is investigating... Keep a poker face!
+            </div>
+            ${isAdmin && policeIsBot ? `<button id="btn-bot-police" class="w-full py-2.5 rounded-xl bg-surface border border-borderSubtle text-xs font-medium hover:border-zinc-400">Simulate Bot Police Guess</button>` : ''}
+          `;
+          if (isAdmin && policeIsBot) {
+            document.getElementById('btn-bot-police').addEventListener('click', () => {
+              const hiddenIds = Object.keys(room.players).filter(id => !room.revealed?.[id] && id !== policeId);
+              submitPoliceGuess(shuffle(hiddenIds).slice(0, kallanCount));
+            });
+          }
+        }
+        return;
+      }
+
+      if (room.phase === 'result') {
+        const res = room.lastResult;
+        box.innerHTML = `
+          <div class="text-center space-y-1 py-1">
+            <div class="text-lg font-extrabold ${res?.correct ? 'text-emerald-400' : 'text-rose-400'}">
+              ${res?.correct ? 'Police Caught the Kallan! 🎯' : 'Wrong Guess! Kallan Stole 100 PTS! 😈'}
+            </div>
+            <p class="text-xs text-zinc-400">
+              ${res?.correct ? 'Everyone keeps their role points.' : 'Police gets 0 points this round.'}
+            </p>
+          </div>
+          ${isAdmin
+            ? `<button id="btn-next-round" class="w-full py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-zinc-200 transition active:scale-[0.98]">
+                ${room.round >= room.totalRounds ? 'View Final Podium 🏆' : 'Next Round →'}
+              </button>`
+            : `<p class="text-center text-[11px] text-zinc-500">Waiting for Admin to start next round...</p>`
+          }
+        `;
+        if (isAdmin) {
+          document.getElementById('btn-next-round').addEventListener('click', () => startNextRound());
+        }
+      }
+    }
+
+    // --- Game Actions ---
+    async function triggerRajaReveal() {
+      const room = state.room;
+      const revealed = {};
+      Object.entries(room.roles).forEach(([pid, role]) => {
+        if (['Raja', 'Rani', 'Manthri', 'Sipahi', 'Police'].includes(role)) {
+          revealed[pid] = true;
+        }
+      });
+      await updateRoomState(room.code, {
+        phase: 'investigate',
+        revealed
+      });
+    }
+
+    async function submitPoliceGuess(suspectIds) {
+      const room = state.room;
+      const actualKallans = Object.keys(room.roles).filter(id => room.roles[id] === 'Kallan');
+      const correct = suspectIds.length === actualKallans.length && suspectIds.every(id => actualKallans.includes(id));
+
+      const deltas = {};
+      const updatedPlayers = JSON.parse(JSON.stringify(room.players));
+
+      Object.entries(room.roles).forEach(([pid, role]) => {
+        let pts = ROLE_META[role].points;
+        if (!correct) {
+          if (role === 'Police') pts = 0;
+          if (role === 'Kallan') pts = Math.round(100 / actualKallans.length);
+        }
+        deltas[pid] = pts;
+        updatedPlayers[pid].score = (updatedPlayers[pid].score || 0) + pts;
+        updatedPlayers[pid].history = [...(updatedPlayers[pid].history || []), { round: room.round, role, pts }];
+      });
+
+      const allRevealed = {};
+      Object.keys(room.players).forEach(pid => { allRevealed[pid] = true; });
+
+      await updateRoomState(room.code, {
+        phase: 'result',
+        players: updatedPlayers,
+        revealed: allRevealed,
+        lastResult: { correct, suspectIds, actualKallans, deltas }
+      });
+    }
+
+    async function startNextRound() {
+      const room = state.room;
+      if (room.round >= room.totalRounds) {
+        await updateRoomState(room.code, { phase: 'gameover' });
+        return;
+      }
+      const playerIds = Object.keys(room.players);
+      const pool = shuffle(getRolePool(playerIds.length));
+      const roles = {};
+      playerIds.forEach((pid, idx) => { roles[pid] = pool[idx]; });
+      await updateRoomState(room.code, {
+        phase: 'deal',
+        round: room.round + 1,
+        roles,
+        revealed: {},
+        lastResult: null
+      });
+    }
+
+    // --- Theme Toggle Logic ---
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      localStorage.setItem('kp_theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('kp_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(currentlyDark ? 'light' : 'dark');
+    });
+
+    // --- Event Listeners ---
+    document.getElementById('chit-container').addEventListener('click', () => {
+      if (state.room?.phase === 'result') return;
+      state.isChitFlipped = !state.isChitFlipped;
+      document.getElementById('chit-inner').classList.toggle('rotate-y-180', state.isChitFlipped);
+    });
+
+    document.getElementById('btn-show-create').addEventListener('click', () => {
+      const name = document.getElementById('input-player-name').value.trim();
+      if (!name) return showToast('Please enter your nickname first', 'error');
+      localStorage.setItem('kp_player_name', name);
+      showView('view-create');
+    });
+
+    document.getElementById('btn-back-landing').addEventListener('click', () => showView('view-landing'));
+
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedPlayerCount = parseInt(btn.dataset.count, 10);
+        document.querySelectorAll('.count-btn').forEach(b => {
+          const active = b === btn;
+          b.className = `count-btn py-3 rounded-xl border font-mono font-bold text-sm transition ${active ? 'bg-white text-black border-white' : 'bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500'}`;
+        });
+        renderRolePoolPreview();
+      });
+    });
+
+    document.querySelectorAll('.rounds-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedRounds = parseInt(btn.dataset.rounds, 10);
+        document.querySelectorAll('.rounds-btn').forEach(b => {
+          const active = b === btn;
+          b.className = `rounds-btn py-2.5 rounded-xl border font-mono font-bold text-xs transition ${active ? 'bg-white text-black border-white' : 'bg-surface text-zinc-300 border-borderSubtle hover:border-zinc-500'}`;
+        });
+      });
+    });
+
+    document.getElementById('btn-confirm-create').addEventListener('click', async () => {
+      const name = localStorage.getItem('kp_player_name') || 'Admin';
+      const btn = document.getElementById('btn-confirm-create');
+      btn.disabled = true;
+
+      let code = generateRoomCode();
+      // Ensure the generated room code doesn't collide with an existing room
+      if (!useLocalFallback) {
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const existing = await getDoc(getRoomRef(code));
+          if (!existing.exists()) break;
+          code = generateRoomCode();
+        }
+      } else {
+        while (localStorage.getItem('kp_room_' + code)) {
+          code = generateRoomCode();
+        }
+      }
+
+      const newRoom = {
+        code,
+        adminId: sessionPlayerId,
+        maxPlayers: state.selectedPlayerCount,
+        totalRounds: state.selectedRounds,
+        round: 0,
+        phase: 'lobby',
+        players: {
+          [sessionPlayerId]: { id: sessionPlayerId, name, score: 0, joinedAt: Date.now(), history: [], isBot: false }
+        },
+        roles: {},
+        revealed: {},
+        lastResult: null,
+        createdAt: Date.now()
+      };
+      await saveRoomState(code, newRoom);
+      btn.disabled = false;
+      await subscribeToRoom(code);
+      showToast(`Room ${code} created!`, 'success');
+    });
+
+    document.getElementById('btn-join-room').addEventListener('click', async () => {
+      const name = document.getElementById('input-player-name').value.trim();
+      const code = document.getElementById('input-join-code').value.trim().toUpperCase();
+      if (!name) return showToast('Please enter your nickname first', 'error');
+      if (code.length !== 4) return showToast('Enter a valid 4-character room code', 'error');
+      localStorage.setItem('kp_player_name', name);
+
+      if (useLocalFallback) {
+        const raw = localStorage.getItem('kp_room_' + code);
+        if (!raw) return showToast('Room not found (try creating one)', 'error');
+        const room = JSON.parse(raw);
+        if (!room.players[sessionPlayerId]) {
+          if (Object.keys(room.players).length >= room.maxPlayers) return showToast('Room is already full', 'error');
+          room.players[sessionPlayerId] = { id: sessionPlayerId, name, score: 0, joinedAt: Date.now(), history: [], isBot: false };
+          await saveRoomState(code, room);
+        }
+        await subscribeToRoom(code);
+        return;
+      }
+
+      const snap = await getDoc(getRoomRef(code));
+      if (!snap.exists()) return showToast('Room not found. Check the code.', 'error');
+      const room = snap.data();
+      if (!room.players?.[sessionPlayerId]) {
+        if (Object.keys(room.players || {}).length >= room.maxPlayers) return showToast('Room is full!', 'error');
+        const updatedPlayers = { ...room.players, [sessionPlayerId]: { id: sessionPlayerId, name, score: 0, joinedAt: Date.now(), history: [], isBot: false } };
+        await updateRoomState(code, { players: updatedPlayers });
+      }
+      await subscribeToRoom(code);
+    });
+
+    document.getElementById('btn-fill-bots').addEventListener('click', async () => {
+      const room = state.room;
+      const botNames = ['Babu', 'Shaji', 'Dasappan', 'Vijayan', 'Kuttan', 'Soman', 'Rajan'];
+      const currentCount = Object.keys(room.players).length;
+      if (currentCount >= room.maxPlayers) return;
+      const botId = 'bot_' + Math.random().toString(36).slice(2, 7);
+      const botName = botNames[currentCount % botNames.length];
+      const updatedPlayers = {
+        ...room.players,
+        [botId]: { id: botId, name: botName, score: 0, joinedAt: Date.now(), history: [], isBot: true }
+      };
+      await updateRoomState(room.code, { players: updatedPlayers });
+    });
+
+    document.getElementById('btn-start-game').addEventListener('click', async () => {
+      const room = state.room;
+      const playerIds = Object.keys(room.players);
+      const pool = shuffle(getRolePool(playerIds.length));
+      const roles = {};
+      playerIds.forEach((pid, idx) => { roles[pid] = pool[idx]; });
+      await updateRoomState(room.code, {
+        phase: 'deal',
+        round: 1,
+        roles,
+        revealed: {},
+        lastResult: null
+      });
+    });
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      const joinUrl = `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`;
+      const ta = document.createElement('textarea');
+      ta.value = joinUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Invite link copied!', 'success');
+    });
+
+    document.getElementById('btn-share-whatsapp').addEventListener('click', () => {
+      const joinUrl = `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`;
+      const text = `Join my Kallanum Policum (കള്ളനും പോലീസും) game! Room Code: *${state.roomCode}*\n${joinUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    document.getElementById('btn-leave-room').addEventListener('click', () => {
+      if (state.unsubscribe) { state.unsubscribe(); state.unsubscribe = null; }
+      localStorage.removeItem('kp_active_room');
+      state.roomCode = null;
+      state.room = null;
+      showView('view-landing');
+    });
+
+    document.getElementById('btn-exit-gameover').addEventListener('click', () => {
+      if (state.unsubscribe) { state.unsubscribe(); state.unsubscribe = null; }
+      localStorage.removeItem('kp_active_room');
+      state.roomCode = null;
+      state.room = null;
+      showView('view-landing');
+    });
+
+    document.getElementById('btn-play-again').addEventListener('click', async () => {
+      const room = state.room;
+      const resetPlayers = {};
+      Object.values(room.players).forEach(p => {
+        resetPlayers[p.id] = { ...p, score: 0, history: [] };
+      });
+      await updateRoomState(room.code, {
+        phase: 'lobby',
+        round: 0,
+        players: resetPlayers,
+        roles: {},
+        revealed: {},
+        lastResult: null
+      });
+    });
+
+    // Leaderboard Modal
+    document.getElementById('btn-open-leaderboard').addEventListener('click', () => {
+      const room = state.room;
+      if (!room) return;
+      const sorted = Object.values(room.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+      document.getElementById('leaderboard-content').innerHTML = sorted.map((p, i) => `
+        <div class="bg-card border border-borderSubtle rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center ${i === 0 ? 'bg-amber-400 text-black' : 'bg-surface text-zinc-400'}">${i + 1}</span>
+              <span class="text-sm font-bold">${p.name} ${i === 0 ? '👑' : ''}</span>
+            </div>
+            <span class="font-mono text-base font-extrabold text-white">${p.score || 0}</span>
+          </div>
+          ${(p.history || []).length > 0
+            ? `<div class="flex gap-1.5 overflow-x-auto pb-1">
+                ${p.history.map(h => `<span class="flex-shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-surface border border-borderSubtle text-zinc-300">R${h.round}: ${ROLE_META[h.role]?.emoji || ''} ${h.pts}</span>`).join('')}
+              </div>`
+            : `<p class="text-[10px] font-mono text-zinc-600">No rounds completed yet</p>`
+          }
+        </div>
+      `).join('');
+      document.getElementById('leaderboard-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-leaderboard').addEventListener('click', () => {
+      document.getElementById('leaderboard-modal').classList.add('hidden');
+    });
+
+    // --- Arcade Hub Navigation ---
+    document.getElementById('btn-logo-home').addEventListener('click', () => showView('view-home'));
+    document.getElementById('btn-home-pill').addEventListener('click', () => showView('view-home'));
+    document.getElementById('btn-home-explore').addEventListener('click', () => showView('view-hub'));
+    document.querySelectorAll('.nav-pill, .nav-pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.nav));
+    });
+    document.querySelectorAll('.hub-game-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const game = card.dataset.launch;
+        if (game === 'kp') showView('view-landing');
+        if (game === 'bingo') {
+          const savedName = localStorage.getItem('kp_player_name');
+          if (savedName) document.getElementById('input-bingo-player-name').value = savedName;
+          showView('view-bingo-landing');
+        }
+      });
+    });
+
+    // =========================================================================
+    // BINGO 5x5 (Online with Friends + vs Bot)
+    // =========================================================================
+    let bingoState = {
+      online: false,
+      roomCode: null,
+      unsub: null,
+      playerBoard: [],
+      botBoard: [],
+      called: new Set(),
+      turn: 'player',
+      gameOver: false,
+      opponentName: 'Bot',
+      players: {}
+    };
+
+    function getBingoRef(code) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'bingo_rooms', code);
+    }
+
+    function countBingoLines(board, calledSet) {
+      let lines = 0;
+      for (let r = 0; r < 5; r++) {
+        if ([0,1,2,3,4].every(c => calledSet.has(board[r * 5 + c]))) lines++;
+      }
+      for (let c = 0; c < 5; c++) {
+        if ([0,1,2,3,4].every(r => calledSet.has(board[r * 5 + c]))) lines++;
+      }
+      if ([0,6,12,18,24].every(i => calledSet.has(board[i]))) lines++;
+      if ([4,8,12,16,20].every(i => calledSet.has(board[i]))) lines++;
+      return Math.min(5, lines);
+    }
+
+    function initBingo() {
+      if (bingoState.unsub) { bingoState.unsub(); bingoState.unsub = null; }
+      const nums = Array.from({ length: 25 }, (_, i) => i + 1);
+      bingoState = {
+        online: false,
+        roomCode: null,
+        unsub: null,
+        playerBoard: shuffle(nums),
+        botBoard: shuffle(nums),
+        called: new Set(),
+        turn: 'player',
+        gameOver: false,
+        opponentName: 'Bot',
+        players: {}
+      };
+      document.getElementById('bingo-mode-badge').textContent = 'VS BOT';
+      document.getElementById('bingo-room-label').textContent = 'Solo Practice';
+      document.getElementById('bingo-opponent-label').textContent = 'Opponent (Bot)';
+      document.getElementById('bingo-join-box').classList.add('hidden');
+      renderBingo();
+    }
+
+    async function hostOnlineBingo() {
+      if (useLocalFallback) return showToast('Online Bingo requires live server connection', 'error');
+      const name = localStorage.getItem('kp_player_name') || 'Player';
+      const code = generateRoomCode();
+      const nums = Array.from({ length: 25 }, (_, i) => i + 1);
+      const myBoard = shuffle(nums);
+
+      const roomData = {
+        code,
+        called: [],
+        turnId: sessionPlayerId,
+        winnerId: null,
+        players: {
+          [sessionPlayerId]: { id: sessionPlayerId, name, board: myBoard, lines: 0 }
+        },
+        createdAt: Date.now()
+      };
+      await setDoc(getBingoRef(code), roomData);
+      subscribeBingoRoom(code);
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(`Bingo Room ${code} created & copied! Share with friends.`, 'success');
+    }
+
+    async function joinOnlineBingo(code) {
+      if (useLocalFallback) return showToast('Online Bingo requires live server connection', 'error');
+      code = code.trim().toUpperCase();
+      if (code.length !== 4) return showToast('Enter a 4-character Bingo room code', 'error');
+      const snap = await getDoc(getBingoRef(code));
+      if (!snap.exists()) return showToast('Bingo room not found', 'error');
+      const room = snap.data();
+      const name = localStorage.getItem('kp_player_name') || 'Friend';
+      if (!room.players?.[sessionPlayerId]) {
+        const nums = Array.from({ length: 25 }, (_, i) => i + 1);
+        const updatedPlayers = {
+          ...room.players,
+          [sessionPlayerId]: { id: sessionPlayerId, name, board: shuffle(nums), lines: 0 }
+        };
+        await updateDoc(getBingoRef(code), { players: updatedPlayers });
+      }
+      document.getElementById('bingo-join-box').classList.add('hidden');
+      subscribeBingoRoom(code);
+    }
+
+    function subscribeBingoRoom(code) {
+      if (bingoState.unsub) { bingoState.unsub(); bingoState.unsub = null; }
+      bingoState.online = true;
+      bingoState.roomCode = code;
+      document.getElementById('bingo-mode-badge').textContent = 'ONLINE';
+      document.getElementById('bingo-room-label').textContent = `Room: ${code}`;
+
+      bingoState.unsub = onSnapshot(getBingoRef(code), (snap) => {
+        if (!snap.exists()) return;
+        const room = snap.data();
+        bingoState.players = room.players || {};
+        bingoState.called = new Set(room.called || []);
+        const me = bingoState.players[sessionPlayerId];
+        if (me) bingoState.playerBoard = me.board;
+
+        const others = Object.values(bingoState.players).filter(p => p.id !== sessionPlayerId);
+        const opp = others[0];
+        if (opp) {
+          bingoState.opponentName = opp.name;
+          bingoState.botBoard = opp.board;
+          document.getElementById('bingo-opponent-label').textContent = opp.name;
+        } else {
+          document.getElementById('bingo-opponent-label').textContent = 'Waiting for friend...';
+        }
+
+        const status = document.getElementById('bingo-status');
+        if (room.winnerId) {
+          bingoState.gameOver = true;
+          const isWinner = room.winnerId === sessionPlayerId;
+          const winnerName = bingoState.players[room.winnerId]?.name || 'Someone';
+          status.innerHTML = isWinner
+            ? `<span class="text-emerald-400 font-bold">🎉 BINGO! You won!</span>`
+            : `<span class="text-rose-400 font-bold">${winnerName} got BINGO!</span>`;
+          if (isWinner && typeof confetti === 'function') {
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+          }
+          renderBingo();
+          showBingoResult(isWinner, winnerName);
+          return;
+        } else if (others.length === 0) {
+          status.textContent = `Room ${code} ready — waiting for a friend to join!`;
+        } else {
+          bingoState.turn = room.turnId === sessionPlayerId ? 'player' : 'bot';
+          const lastNum = room.called?.length ? room.called[room.called.length - 1] : null;
+          status.textContent = bingoState.turn === 'player'
+            ? (lastNum ? `Friend called ${lastNum}. Your turn!` : 'Your turn — tap any number!')
+            : `Waiting for ${bingoState.opponentName} to call a number...`;
+        }
+        renderBingo();
+      }, (err) => {
+        console.error('Bingo snapshot error:', err);
+        showToast('Bingo connection error', 'error');
+      });
+    }
+
+    function renderBingoLetters(elId, count, colorClass) {
+      const letters = ['B', 'I', 'N', 'G', 'O'];
+      document.getElementById(elId).innerHTML = letters.map((l, i) => `
+        <span class="w-7 h-7 rounded-lg flex items-center justify-center border transition ${
+          i < count ? `${colorClass} line-through opacity-90` : 'bg-surface border-borderSubtle text-zinc-500'
+        }">${l}</span>
+      `).join('');
+    }
+
+    function showBingoResult(youWon, winnerName) {
+      const pLines = countBingoLines(bingoState.playerBoard, bingoState.called);
+      const bLines = bingoState.botBoard.length ? countBingoLines(bingoState.botBoard, bingoState.called) : 0;
+      const myName = localStorage.getItem('kp_player_name') || 'You';
+      const oppName = bingoState.opponentName || 'Bot';
+
+      document.getElementById('bingo-result-emoji').textContent = youWon ? '🏆' : '😔';
+      document.getElementById('bingo-result-title').textContent = youWon ? 'BINGO! You Win!' : `${winnerName} Wins!`;
+      document.getElementById('bingo-result-title').className = `text-3xl font-extrabold tracking-tight ${youWon ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('bingo-result-subtitle').textContent = youWon
+        ? 'You completed all 5 lines first!'
+        : 'Better luck next round — try again!';
+
+      document.getElementById('bingo-result-you-name').textContent = `${myName} (You)`;
+      document.getElementById('bingo-result-you-score').textContent = `${pLines} / 5 Lines`;
+      document.getElementById('bingo-result-opp-name').textContent = oppName;
+      document.getElementById('bingo-result-opp-score').textContent = `${bLines} / 5 Lines`;
+
+      renderBingoLetters('bingo-result-you-letters', pLines, 'bg-sky-500/20 border-sky-500 text-sky-400');
+      renderBingoLetters('bingo-result-opp-letters', bLines, 'bg-rose-500/20 border-rose-500 text-rose-400');
+
+      setTimeout(() => showView('view-bingo-result'), 550);
+    }
+
+    function renderBingo() {
+      const pLines = countBingoLines(bingoState.playerBoard, bingoState.called);
+      const bLines = bingoState.botBoard.length ? countBingoLines(bingoState.botBoard, bingoState.called) : 0;
+      renderBingoLetters('bingo-letters-player', pLines, 'bg-sky-500/20 border-sky-500 text-sky-400');
+      renderBingoLetters('bingo-letters-bot', bLines, 'bg-rose-500/20 border-rose-500 text-rose-400');
+
+      const isMyTurn = !bingoState.gameOver && bingoState.turn === 'player' && (!bingoState.online || Object.keys(bingoState.players).length > 1);
+      const padContainer = document.getElementById('bingo-pad-container');
+      if (padContainer) {
+        padContainer.classList.toggle('bingo-pad-active', isMyTurn);
+        padContainer.classList.toggle('bingo-pad-waiting', !isMyTurn && !bingoState.gameOver);
+      }
+
+      const grid = document.getElementById('bingo-grid');
+      grid.innerHTML = bingoState.playerBoard.map(num => {
+        const isMarked = bingoState.called.has(num);
+        const disabled = isMarked || bingoState.gameOver || (bingoState.online && bingoState.turn !== 'player');
+        return `
+          <button type="button" data-num="${num}" ${disabled ? 'disabled' : ''}
+            class="bingo-cell aspect-square rounded-xl font-mono font-bold text-base flex items-center justify-center border transition active:scale-90 ${
+              isMarked
+                ? 'bg-sky-500 text-black border-sky-400 shadow-inner line-through'
+                : isMyTurn
+                ? 'bg-surface border-sky-500/40 hover:border-sky-300 hover:bg-sky-500/10 cursor-pointer'
+                : 'bg-surface border-borderSubtle opacity-80 cursor-not-allowed'
+            }">
+            ${num}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.bingo-cell:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => callBingoNumber(parseInt(btn.dataset.num, 10), 'player'));
+      });
+    }
+
+    async function callBingoNumber(num, who) {
+      if (bingoState.gameOver || bingoState.called.has(num)) return;
+
+      if (bingoState.online) {
+        if (bingoState.turn !== 'player') return;
+        const newCalled = [...bingoState.called, num];
+        const newSet = new Set(newCalled);
+        const others = Object.values(bingoState.players).filter(p => p.id !== sessionPlayerId);
+        const nextTurnId = others.length ? others[0].id : sessionPlayerId;
+        let winnerId = null;
+        Object.values(bingoState.players).forEach(p => {
+          if (countBingoLines(p.board, newSet) >= 5 && !winnerId) winnerId = p.id;
+        });
+        await updateDoc(getBingoRef(bingoState.roomCode), {
+          called: newCalled,
+          turnId: nextTurnId,
+          winnerId
+        });
+        return;
+      }
+
+      bingoState.called.add(num);
+      const pLines = countBingoLines(bingoState.playerBoard, bingoState.called);
+      const bLines = countBingoLines(bingoState.botBoard, bingoState.called);
+      const status = document.getElementById('bingo-status');
+
+      if (pLines >= 5) {
+        bingoState.gameOver = true;
+        status.innerHTML = `<span class="text-emerald-400 font-bold">🎉 BINGO! You won the game!</span>`;
+        if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+        renderBingo();
+        showBingoResult(true, 'You');
+        return;
+      }
+      if (bLines >= 5) {
+        bingoState.gameOver = true;
+        status.innerHTML = `<span class="text-rose-400 font-bold">Bot called ${num} and got BINGO! Try again.</span>`;
+        renderBingo();
+        showBingoResult(false, 'Bot');
+        return;
+      }
+      if (bLines >= 5) {
+        bingoState.gameOver = true;
+        status.innerHTML = `<span class="text-rose-400 font-bold">Bot called ${num} and got BINGO! Try again.</span>`;
+        renderBingo();
+        return;
+      }
+
+      if (who === 'player') {
+        bingoState.turn = 'bot';
+        status.textContent = `You called ${num}. Bot is picking...`;
+        renderBingo();
+        setTimeout(() => {
+          const remaining = bingoState.botBoard.filter(n => !bingoState.called.has(n));
+          if (remaining.length > 0 && !bingoState.gameOver) {
+            const pick = remaining[Math.floor(Math.random() * remaining.length)];
+            callBingoNumber(pick, 'bot');
+          }
+        }, 550);
+      } else {
+        bingoState.turn = 'player';
+        status.textContent = `Bot called ${num}. Your turn — pick a number!`;
+        renderBingo();
+      }
+    }
+
+    document.getElementById('btn-bingo-restart').addEventListener('click', initBingo);
+    document.getElementById('btn-bingo-result-rematch').addEventListener('click', () => {
+      initBingo();
+      showView('view-bingo');
+    });
+    document.getElementById('btn-bingo-result-menu').addEventListener('click', () => {
+      if (bingoState.unsub) { bingoState.unsub(); bingoState.unsub = null; }
+      showView('view-bingo-landing');
+    });
+    document.getElementById('btn-bingo-back-landing').addEventListener('click', () => {
+      if (bingoState.unsub) { bingoState.unsub(); bingoState.unsub = null; }
+      showView('view-bingo-landing');
+    });
+    document.getElementById('btn-bingo-landing-bot').addEventListener('click', () => {
+      const name = document.getElementById('input-bingo-player-name').value.trim();
+      if (name) localStorage.setItem('kp_player_name', name);
+      initBingo();
+      showView('view-bingo');
+    });
+    document.getElementById('btn-bingo-landing-create').addEventListener('click', async () => {
+      const name = document.getElementById('input-bingo-player-name').value.trim();
+      if (!name) return showToast('Please enter your nickname first', 'error');
+      localStorage.setItem('kp_player_name', name);
+      await hostOnlineBingo();
+      if (bingoState.online) showView('view-bingo');
+    });
+    document.getElementById('btn-bingo-landing-join').addEventListener('click', async () => {
+      const name = document.getElementById('input-bingo-player-name').value.trim();
+      const code = document.getElementById('input-bingo-landing-code').value.trim().toUpperCase();
+      if (!name) return showToast('Please enter your nickname first', 'error');
+      if (code.length !== 4) return showToast('Enter a valid 4-character Bingo code', 'error');
+      localStorage.setItem('kp_player_name', name);
+      await joinOnlineBingo(code);
+      if (bingoState.online) showView('view-bingo');
+    });
+    document.getElementById('btn-bingo-create-online').addEventListener('click', hostOnlineBingo);
+    document.getElementById('btn-bingo-join-online').addEventListener('click', () => {
+      document.getElementById('bingo-join-box').classList.toggle('hidden');
+    });
+    document.getElementById('btn-bingo-join-confirm').addEventListener('click', () => {
+      joinOnlineBingo(document.getElementById('input-bingo-code').value);
+    });
+
+    // Boot
+    window.addEventListener('load', () => {
+      // Show friendly smartphone-first notice on PC / wide screens
+      const isDesktop = window.innerWidth >= 768 && !/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isDesktop && !sessionStorage.getItem('cmg_desktop_dismissed')) {
+        document.getElementById('desktop-notice-modal').classList.remove('hidden');
+      }
+      document.getElementById('btn-desktop-continue').addEventListener('click', () => {
+        sessionStorage.setItem('cmg_desktop_dismissed', '1');
+        document.getElementById('desktop-notice-modal').classList.add('hidden');
+      });
+      initApp();
+    });
+  </script>
+</body>
+</html>
